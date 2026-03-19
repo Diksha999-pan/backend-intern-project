@@ -10,11 +10,11 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// Routes
+app.use('/api/v1/auth', require('./routes/auth'));
+app.use('/api/v1/tasks', require('./routes/tasks'));
 
-// app.use('/api/v1/auth', require('./routes/auth'));
-// app.use('/api/v1/tasks', require('./routes/tasks'));
-
-
+// Health check
 app.get('/', (req, res) => res.json({ message: 'API is running' }));
 
 const PORT = process.env.PORT || 5000;
